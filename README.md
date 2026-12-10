@@ -157,3 +157,13 @@ This allows task data to remain available even when the application container is
 ## Attribution
 
 TaskTrack Web was developed as an original project for an Operating Systems Lab assignment. No third-party starter project was used.
+
+## Helper Scripts
+
+On Windows PowerShell, use the following commands:
+
+- Build: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 build`
+- Run: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 run`
+- Stop: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 stop`
+- Status: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 status`
+- Logs: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 logs`
