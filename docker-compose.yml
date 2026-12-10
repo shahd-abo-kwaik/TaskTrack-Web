@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: tasktrack-web:1.0
+    container_name: tasktrack-app
+
+    ports:
+      - "8080:80"
+
+    environment:
+      DB_PATH: /var/www/html/storage/tasks.sqlite
+
+    volumes:
+      - tasktrack-data:/var/www/html/storage
+
+    restart: unless-stopped
+volumes:
+  tasktrack-data:
+    external: true
+    name: tasktrack-data

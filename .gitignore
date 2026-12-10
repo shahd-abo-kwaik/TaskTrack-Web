@@ -1,0 +1,6 @@
+/vendor/
+/src/storage/
+.env
+.vscode/
+*.log
+tasks-backup.sqlite
