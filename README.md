@@ -28,7 +28,6 @@ A lightweight and responsive task management web application built with PHP and 
 
 ## Project Structure
 
-```text
 TaskTrack-Web/
 ├── src/
 │   ├── index.php
@@ -39,6 +38,8 @@ TaskTrack-Web/
 ├── docs/
 │   ├── screenshots/
 │   └── notes.md
+├── scripts/
+│   └── tasktrack.ps1
 ├── .github/
 │   └── workflows/
 │       └── docker-build.yml
@@ -48,7 +49,6 @@ TaskTrack-Web/
 ├── .dockerignore
 ├── .gitignore
 └── README.md
-```
 
 ## Requirements
 
@@ -62,7 +62,7 @@ Before running the application, make sure you have:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/shahd-abo-kwaik/TaskTrack-Web.git
 cd TaskTrack-Web
 ```
 
@@ -167,3 +167,79 @@ On Windows PowerShell, use the following commands:
 - Stop: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 stop`
 - Status: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 status`
 - Logs: `powershell -ExecutionPolicy Bypass -File .\scripts\tasktrack.ps1 logs`
+---
+
+
+
+# Assignment #3 – Remote Deployment
+
+## Deployment Environment
+
+The TaskTrack Web application was deployed in a remote Linux environment using Docker through iXimiuz Playground.
+
+## Deployment Requirements
+
+The remote environment was checked to verify the availability of:
+
+- Git
+- Docker
+- Docker Compose
+
+## Deployment Steps
+
+### 1. Clone the GitHub Repository
+
+```bash
+git clone https://github.com/shahd-abo-kwaik/TaskTrack-Web.git
+cd TaskTrack-Web
+```
+
+### 2. Create the Persistent Volume
+
+```bash
+docker volume create tasktrack-data
+```
+
+### 3. Build and Run the Application
+
+```bash
+docker compose up -d --build
+```
+
+### 4. Verify the Running Container
+
+```bash
+docker compose ps
+```
+
+The container was successfully started and reported a healthy status.
+
+### 5. Verify Application Health
+
+```bash
+curl http://localhost:8080/health.php
+```
+
+The health endpoint returned a successful response confirming that the application was running and the database was connected.
+
+## Application Access
+
+The application was accessed through the temporary public URL provided by iXimiuz Playground after exposing port 8080.
+
+**Deployment Platform:** iXimiuz Playground
+
+**Deployment Status:** Successfully deployed and tested during the available session.
+
+**Note:** The public URL was temporary and depended on the active Playground session.
+
+## Deployment Verification
+
+The deployment was verified through the following checks:
+
+- Git and Docker availability.
+- Successful repository cloning.
+- Docker image build completion.
+- Running container status and health.
+- Application health endpoint response.
+- SQLite database connectivity.
+- Successful access through the temporary public URL.

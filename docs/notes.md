@@ -74,3 +74,20 @@ The `.gitignore` file excludes:
 - Log files
 
 These files should not be committed to the public repository.
+
+## 8. Remote Deployment Experience
+
+The project was deployed in a remote Linux environment using Docker.
+
+### Challenges and Solutions
+
+- **Repository Cloning:** The GitHub repository was cloned to the remote environment to use the original project source code.
+- **Docker Configuration:** The Docker Compose configuration was used to build and run the application.
+- **Database Persistence:** A named Docker volume was created to preserve SQLite data.
+- **Container Health:** The container status and health endpoint were checked to verify successful startup.
+- **Database Connectivity:** The health endpoint confirmed that the application could connect to the SQLite database.
+- **Public Access:** The application port was exposed to allow access through the remote environment.
+
+### Deployment Verification
+
+The application was tested by accessing its public URL and checking its main functions, including adding tasks, completing tasks, and reopening tasks.
